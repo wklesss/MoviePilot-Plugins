@@ -221,7 +221,7 @@ class SubscriptionSearchHook(OwnerDelegator):
             progress_callback=progress_callback,
         )
 
-    def _dispatch_subscribe_refresh(self, progress_callback: Optional[Callable[..., None]] = None, ):
+    def _dispatch_subscribe_refresh(self, progress_callback: Optional[Callable[..., None]] = None, **_kwargs):
         """按平台下载策略决定接管态是否继续RSS/PT 刷新。"""
         if not self._is_takeover_active():
             return SubscribeChain().refresh(progress_callback=progress_callback)
